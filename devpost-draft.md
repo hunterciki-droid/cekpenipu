@@ -79,9 +79,9 @@ Scam detection is less about any single "smoking gun" word and more about *combi
 
 ## Links (fill in before submitting)
 
-- Try it out (live demo): [PLACEHOLDER — GitHub Pages URL, e.g. https://hunterciki-droid.github.io/cekpenipu/]
-- GitHub repo: [PLACEHOLDER — https://github.com/hunterciki-droid/cekpenipu]
-- Demo video (YouTube, 2–4 min): [PLACEHOLDER]
+- Try it out (live demo): https://hunterciki-droid.github.io/cekpenipu/
+- GitHub repo: https://github.com/hunterciki-droid/cekpenipu
+- Demo video (YouTube, 2–4 min): https://youtu.be/rpagOmPu_jY
 
 ## Screenshots (from screenshots/)
 
