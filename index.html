@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CekPenipu — Cek Pesan Penipuan Sebelum Kamu Tertipu</title>
+<meta name="description" content="CekPenipu: tempel pesan mencurigakan (WA, SMS, Telegram) dan langsung tahu apakah itu penipuan. Detektor scam berbahasa Indonesia & Inggris, 100% berjalan di browser — tanpa akun, tanpa API key.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">🛡️</span>
+      <div>
+        <h1 class="brand-name">CekPenipu</h1>
+        <p class="brand-tagline" data-i18n="tagline">Cek pesan penipuan sebelum kamu tertipu.</p>
+      </div>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Language / Bahasa">
+      <button id="lang-id" class="lang-btn active" type="button">ID</button>
+      <button id="lang-en" class="lang-btn" type="button">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h2 data-i18n="heroTitle">Dapat pesan mencurigakan?</h2>
+    <p class="hero-sub" data-i18n="heroSub">Tempel pesan WhatsApp, SMS, atau Telegram di bawah. CekPenipu menganalisisnya langsung di browser kamu — tanpa akun, tanpa server, tanpa API key — dan menunjukkan <strong>kenapa</strong> pesan itu berbahaya.</p>
+    <div class="stat-row">
+      <div class="stat"><strong>40+</strong><span data-i18n="statPatterns">pola penipuan ID &amp; EN</span></div>
+      <div class="stat"><strong>100%</strong><span data-i18n="statPrivate">privasi — teks tidak dikirim ke mana pun</span></div>
+      <div class="stat"><strong>0</strong><span data-i18n="statSignup">pendaftaran / biaya</span></div>
+    </div>
+  </section>
+
+  <section class="checker card">
+    <label class="field-label" for="message-input" data-i18n="inputLabel">Tempel pesan yang mencurigakan di sini</label>
+    <textarea id="message-input" rows="6" data-i18n-ph="inputPlaceholder" placeholder="Contoh: Selamat! Anda memenangkan hadiah iPhone..."></textarea>
+    <div class="char-row">
+      <span id="char-count">0</span><span data-i18n="chars"> karakter</span>
+      <span class="spacer"></span>
+      <button id="btn-clear-input" class="btn btn-ghost" type="button" data-i18n="clearInput">Bersihkan</button>
+    </div>
+    <button id="btn-check" class="btn btn-primary btn-block" type="button" data-i18n="checkBtn">🔍 Cek Pesan</button>
+
+    <div class="examples">
+      <p class="examples-title" data-i18n="examplesTitle">Tidak punya pesan? Coba salah satu contoh ini:</p>
+      <div id="example-chips" class="chip-row"></div>
+    </div>
+  </section>
+
+  <section id="result" class="result card hidden" aria-live="polite">
+    <div class="result-head">
+      <div>
+        <p class="result-kicker" data-i18n="resultKicker">Hasil Pemeriksaan</p>
+        <h3 id="verdict-badge" class="verdict-badge">—</h3>
+        <p id="verdict-desc" class="verdict-desc"></p>
+      </div>
+      <div class="score-box">
+        <div class="score-num"><span id="score-num">0</span><small>/100</small></div>
+        <p class="score-label" data-i18n="scoreLabel">Skor Risiko</p>
+      </div>
+    </div>
+
+    <div class="gauge" aria-hidden="true">
+      <div class="gauge-track">
+        <div id="gauge-fill" class="gauge-fill" style="width:0%"></div>
+        <div id="gauge-marker" class="gauge-marker" style="left:0%"></div>
+      </div>
+      <div class="gauge-scale"><span>0</span><span>40</span><span>70</span><span>100</span></div>
+      <div class="gauge-zones"><span data-i18n="zoneSafe">Aman</span><span data-i18n="zoneSuspicious">Mencurigakan</span><span data-i18n="zoneScam">Penipuan</span></div>
+    </div>
+
+    <div class="highlight-block">
+      <p class="block-title" data-i18n="highlightTitle">Pesan kamu — bagian yang memicu peringatan:</p>
+      <p id="highlighted-text" class="highlighted-text"></p>
+      <p class="highlight-legend"><span class="legend-mark"></span><span data-i18n="highlightLegend">Kata/frasa yang disorot = pola penipuan yang terdeteksi</span></p>
+    </div>
+
+    <div class="flags-block">
+      <p class="block-title"><span data-i18n="flagsTitle">Tanda bahaya yang ditemukan</span> <span id="flags-count" class="flags-count"></span></p>
+      <ul id="flags-list" class="flags-list"></ul>
+      <p id="no-flags" class="no-flags hidden" data-i18n="noFlags">Tidak ada pola penipuan yang terdeteksi pada pesan ini.</p>
+    </div>
+
+    <div id="advice-box" class="advice-box"></div>
+
+    <div class="result-actions">
+      <button id="btn-copy" class="btn btn-secondary" type="button" data-i18n="copyBtn">📋 Salin Hasil</button>
+      <button id="btn-clear-result" class="btn btn-ghost" type="button" data-i18n="clearResult">Tutup Hasil</button>
+    </div>
+    <p id="copy-toast" class="copy-toast hidden" data-i18n="copied">Hasil disalin ke clipboard ✓</p>
+  </section>
+
+  <section class="how card">
+    <h3 data-i18n="howTitle">Cara kerjanya</h3>
+    <ol class="how-list">
+      <li><strong data-i18n="how1t">Tempel pesan.</strong> <span data-i18n="how1d">Pesan tidak pernah keluar dari browser kamu.</span></li>
+      <li><strong data-i18n="how2t">40+ pola dicek.</strong> <span data-i18n="how2d">Link pendek, file .APK, permintaan OTP, ancaman akun diblokir, "mama minta pulsa", biaya admin, janji hadiah, dan banyak lagi — dalam Bahasa Indonesia dan Inggris.</span></li>
+      <li><strong data-i18n="how3t">Skor &amp; penjelasan.</strong> <span data-i18n="how3d">Setiap pola punya bobot dan alasan yang bisa kamu baca — bukan kotak hitam.</span></li>
+    </ol>
+    <p class="how-note" data-i18n="howNote">Skor ≥ 70 = Penipuan · 40–69 = Mencurigakan · &lt; 40 = Aman. Detektor ini membantu, bukan pengganti kewaspadaan: kalau ragu, jangan klik link, jangan kirim uang, dan verifikasi lewat kanal resmi.</p>
+  </section>
+
+  <section class="history card">
+    <div class="history-head">
+      <h3 data-i18n="historyTitle">Riwayat Pengecekan</h3>
+      <button id="btn-clear-history" class="btn btn-ghost btn-small" type="button" data-i18n="clearHistory">Hapus Semua</button>
+    </div>
+    <p id="history-empty" class="history-empty" data-i18n="historyEmpty">Belum ada pengecekan. Riwayat tersimpan di perangkat ini saja.</p>
+    <ul id="history-list" class="history-list"></ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p><strong>CekPenipu</strong> — <span data-i18n="footerLine">dibuat untuk SLAY HACKS 2026. Deteksi 100% client-side; tidak ada data yang dikirim ke server.</span></p>
+    <p class="footer-small" data-i18n="footerWarn">Alat bantu edukasi. Selalu verifikasi pesan penting lewat kanal resmi pengirim (aplikasi bank, situs resmi, nomor yang sudah kamu kenal).</p>
+  </div>
+</footer>
+
+<script src="classifier.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
